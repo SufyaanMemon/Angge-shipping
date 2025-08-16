@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Angee Shipping — Freight Forwarding & Customs</title>
+  <meta name="description" content="Angee Shipping provides freight forwarding, customs clearance, warehousing and door-to-door logistics solutions." />
+  <style>
+    :root{
+      --bg:#0b1727;        /* deep navy */
+      --bg-soft:#111f33;   /* soft navy */
+      --pri:#2aa6ff;       /* ocean blue */
+      --pri-2:#6bd3ff;     /* light ocean */
+      --acc:#22c55e;       /* green accent */
+      --text:#e9f1fb;      /* near white */
+      --muted:#a9bdd8;     /* muted text */
+      --card:#0f1c2f;      /* card base */
+      --ring: rgba(42,166,255,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"}
+    a{color:var(--pri);text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px, 92%);margin-inline:auto}
+    .btn{display:inline-flex;gap:.5rem;align-items:center;border:1px solid transparent;background:var(--pri);color:#001b2e;padding:.9rem 1.05rem;border-radius:14px;font-weight:700;box-shadow:0 10px 22px -10px rgba(42,166,255,.7);transition:.2s;cursor:pointer}
+    .btn:hover{transform:translateY(-1px);filter:saturate(1.1)}
+    .btn.ghost{background:transparent;border-color:rgba(255,255,255,.18);color:var(--text)}
+    .chip{display:inline-block;padding:.35rem .7rem;border-radius:999px;font-size:.85rem;background:linear-gradient(120deg, rgba(42,166,255,.18), rgba(255,255,255,.06));color:var(--pri-2);border:1px solid rgba(42,166,255,.25)}
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(12px);background:linear-gradient(180deg, rgba(11,23,39,.92), rgba(11,23,39,.65));border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+    .brand{display:flex;gap:.6rem;align-items:center;font-weight:900;letter-spacing:.3px}
+    .brand .logo{inline-size:36px;block-size:36px;border-radius:10px;background:radial-gradient(80% 80% at 30% 20%, var(--pri) 0, #1d7ed1 45%, #0b1727 100%);display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 0 24px rgba(42,166,255,.6)}
+    .brand span{font-size:1.05rem}
+    .nav-links{display:flex;gap:1rem;align-items:center}
+    .nav-links a{padding:.5rem .7rem;border-radius:10px}
+    .nav-links a:hover{background:rgba(255,255,255,.06)}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding:3.2rem 0 2.8rem}
+    .hero h1{font-size:clamp(1.9rem, 2.6vw + 1rem, 3.1rem);line-height:1.1;margin:0 0 .6rem}
+    .hero p{color:var(--muted);margin:0 0 1.3rem}
+    .hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+    .hero-card{border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg, rgba(17,31,51,.9), rgba(17,31,51,.6));border-radius:18px;padding:1.1rem}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}
+    .stat{background:var(--card);border:1px solid rgba(255,255,255,.06);padding:1rem;border-radius:14px;text-align:center}
+    .stat h3{margin:.2rem 0 0;font-size:1.3rem}
+    .grid{display:grid;gap:1rem}
+    .services{padding:2rem 0}
+    .services h2, .about h2, .track h2, .contact h2{font-size:1.6rem;margin:0 0 .8rem}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);padding:1rem;border-radius:16px}
+    .card h3{margin:.2rem 0 .35rem}
+    .services .grid{grid-template-columns:repeat(3,1fr)}
+    .about{padding:2rem 0}
+    .about .grid{grid-template-columns:1fr 1fr}
+    .about p{color:var(--muted)}
+    .track{padding:2rem 0}
+    .track .box{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}
+    .field{display:flex;gap:.6rem}
+    input, textarea{width:100%;background:#0b1626;border:1px solid rgba(255,255,255,.08);color:var(--text);padding:.85rem 1rem;border-radius:12px;outline:none}
+    input:focus, textarea:focus{border-color:var(--pri);box-shadow:0 0 0 4px var(--ring)}
+    .result{min-height:132px;border:1px dashed rgba(255,255,255,.18);border-radius:14px;padding:1rem;color:var(--muted)}
+    .contact{padding:2rem 0}
+    form .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+    form .row + .row{margin-top:.8rem}
+    .ok{color:#22c55e;font-weight:600}
+    footer{border-top:1px solid rgba(255,255,255,.06);padding:1.6rem 0;color:var(--muted);text-align:center}
+    .whatsapp{position:fixed;right:18px;bottom:18px;z-index:60}
+    .note{font-size:.86rem;color:var(--muted)}
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr;}
+      .track .box{grid-template-columns:1fr}
+      .about .grid{grid-template-columns:1fr}
+      form .row{grid-template-columns:1fr}
+      .services .grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 560px){
+      .services .grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 12h18M3 12c4-6 16-6 20 0M3 12c4 6 16 6 20 0" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>Angee Shipping</span>
+        </div>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#track">Tracking</a>
+          <a href="#contact">Contact</a>
+          <a class="btn ghost" href="tel:+92XXXXXXXXXX">Call Now</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="chip">Reliable Freight • Customs • Warehousing</span>
+        <h1>Global freight solutions with local expertise.</h1>
+        <p>We move your cargo by sea, air and road – with transparent pricing, proactive updates and end‑to‑end customs clearance in Pakistan and beyond.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Get a Quote</a>
+          <a class="btn ghost" href="#track">Track Shipment</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="muted">TEU handled</div><h3>12,500+</h3></div>
+          <div class="stat"><div class="muted">On‑time rate</div><h3>98.2%</h3></div>
+          <div class="stat"><div class="muted">Global partners</div><h3>85+</h3></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23111f33'/><stop offset='1' stop-color='%230b1727'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/><g fill='none' stroke='%236bd3ff' stroke-width='2' opacity='.7'><path d='M20 300 C180 260 220 260 380 300 S540 340 620 300'/><rect x='90' y='120' width='460' height='120' rx='14' ry='14' stroke='%232aa6ff'/><circle cx='120' cy='180' r='10'/><path d='M110 180 h140 m20 0 h240' stroke='%236bd3ff' stroke-dasharray='6 8'/></g><text x='110' y='155' fill='%23a9bdd8' font-size='16' font-family='Arial'>Container Vessel • Live Route</text></svg>" alt="Ocean vessel route mock diagram"/>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services">
+      <h2>Our Services</h2>
+      <p class="note">End‑to‑end logistics. Pick what you need – or let our team recommend the best mix.</p>
+      <div class="grid">
+        <div class="card"><h3>Sea Freight (FCL/LCL)</h3><p>Competitive rates via leading carriers with space protection during peak seasons.</p></div>
+        <div class="card"><h3>Air Freight</h3><p>Time‑critical shipments with fast customs processing and global coverage.</p></div>
+        <div class="card"><h3>Customs Clearance</h3><p>Import/export documentation, duties, HS codes, and on‑ground port handling.</p></div>
+        <div class="card"><h3>Warehousing</h3><p>Short‑term storage, consolidation, pick & pack, and bonded facilities.</p></div>
+        <div class="card"><h3>Door‑to‑Door</h3><p>Integrated multi‑modal solutions from origin to final destination.</p></div>
+        <div class="card"><h3>Project Cargo</h3><p>Oversized and heavy‑lift cargo planning, route surveys and equipment.</p></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+      <h2>About Angee Shipping</h2>
+      <div class="grid">
+        <div>
+          <p>We are a Pakistan‑based freight forwarder helping SMEs and enterprises ship smarter. Our operations team brings decades of combined experience across sea, air and road freight, backed by a trusted partner network across 60+ countries.</p>
+          <p>We believe in transparent quotes, proactive communication, and solving problems before they become delays.</p>
+          <ul class="note">
+            <li>Head Office: Karachi</li>
+            <li>Branches: Lahore • Islamabad • Port Qasim</li>
+            <li>Licenses: NTN • STRN • WeBOC Registered</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Why clients choose us</h3>
+          <ul>
+            <li>Dedicated account manager</li>
+            <li>Real‑time milestone updates</li>
+            <li>Carrier‑neutral best‑rate sourcing</li>
+            <li>Customs expertise for complex HS classifications</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracking -->
+    <section id="track" class="track">
+      <h2>Track a Shipment</h2>
+      <div class="box">
+        <div class="card">
+          <p class="note">Demo tracker (front‑end only). Try IDs: <strong>ANG123456</strong>, <strong>ANG777999</strong>, <strong>AIR555001</strong></p>
+          <div class="field">
+            <input id="trackId" placeholder="Enter Tracking / BL / AWB #" autocomplete="off" />
+            <button class="btn" id="trackBtn" type="button">Search</button>
+          </div>
+          <div id="trackResult" class="result" aria-live="polite"></div>
+        </div>
+        <div class="card">
+          <h3>How tracking works</h3>
+          <p class="note">In production, this connects to your backend (database or provider API) to fetch live milestones. For now, it shows demo results from the browser only.</p>
+          <ul>
+            <li>Search by BL / AWB / Booking / Container number</li>
+            <li>Shows current location and ETA</li>
+            <li>Milestones: Picked → At Port → On Vessel → Discharged → Out for Delivery</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Quote Form -->
+    <section id="contact" class="contact">
+      <h2>Get a Quote / Contact</h2>
+      <div class="card">
+        <form id="quoteForm">
+          <div class="row">
+            <input name="name" placeholder="Your Name" required />
+            <input name="email" type="email" placeholder="Email" required />
+          </div>
+          <div class="row">
+            <input name="phone" placeholder="Phone / WhatsApp" />
+            <input name="service" placeholder="Service (Sea/Air/Customs etc.)" />
+          </div>
+          <div class="row">
+            <textarea name="message" rows="4" placeholder="Cargo details, origin → destination, weight/volume"></textarea>
+          </div>
+          <div style="display:flex;gap:.6rem;align-items:center;margin-top:.6rem">
+            <button class="btn" type="submit">Submit Inquiry</button>
+            <span id="formStatus" class="note" role="status"></span>
+          </div>
+        </form>
+      </div>
+      <div style="margin-top:1rem" class="grid" >
+        <div class="card">
+          <h3>Contact Details</h3>
+          <p>📍 Office: Karachi, Pakistan<br/>☎️ Phone: +92-XXX-XXXXXXX<br/>✉️ Email: info@angeeshipping.com</p>
+          <p class="note">Mon–Sat • 10:00 – 18:00 PKT</p>
+        </div>
+        <div class="card">
+          <h3>WhatsApp</h3>
+          <p>Click to start a chat with our team.</p>
+          <p><a class="btn" href="https://wa.me/92XXXXXXXXXX" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="btn whatsapp" href="https://wa.me/92XXXXXXXXXX" target="_blank" rel="noopener" title="WhatsApp Chat">WhatsApp</a>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Angee Shipping • All Rights Reserved • Terms • Privacy
+    </div>
+  </footer>
+
+  <script>
+    // Demo tracking data (front‑end only)
+    const trackingData = {
+      ANG123456: {
+        id: 'ANG123456', mode: 'Sea (FCL)', vessel: 'MSC Aurora', container: 'MSCU1234567',
+        origin: 'Shanghai, CN', destination: 'Karachi, PK', eta: '2025-08-28',
+        status: 'On Vessel',
+        milestones: [
+          { t: '2025-08-10 09:22', e: 'Picked at Shipper' },
+          { t: '2025-08-12 14:05', e: 'Gate In – POL' },
+          { t: '2025-08-14 18:40', e: 'Loaded on Vessel' },
+          { t: '2025-08-16 07:10', e: 'On Vessel – En‑route' }
+        ]
+      },
+      ANG777999: {
+        id: 'ANG777999', mode: 'Sea (LCL)', vessel: 'CMA Liberty', container: 'CMAU9876543',
+        origin: 'Jebel Ali, AE', destination: 'Lahore, PK (ICD)', eta: '2025-08-24',
+        status: 'At Port (POD)',
+        milestones: [
+          { t: '2025-08-06 10:01', e: 'Cargo Received at CFS' },
+          { t: '2025-08-08 16:20', e: 'Consolidated – LCL' },
+          { t: '2025-08-13 12:05', e: 'On Vessel' },
+          { t: '2025-08-16 08:45', e: 'Discharged at Karachi' }
+        ]
+      },
+      AIR555001: {
+        id: 'AIR555001', mode: 'Air', awb: '086-55500123',
+        origin: 'Frankfurt, DE', destination: 'Islamabad, PK', eta: '2025-08-18',
+        status: 'In Transit – DOH',
+        milestones: [
+          { t: '2025-08-15 05:40', e: 'Departed FRA' },
+          { t: '2025-08-16 02:05', e: 'Arrived DOH (Transit)' }
+        ]
+      }
+    };
+
+    const $ = sel => document.querySelector(sel);
+    const result = $('#trackResult');
+
+    function renderTracking(item){
+      if(!item){
+        result.innerHTML = '<p>No result. Check the ID and try again.</p>';
+        return;
+      }
+      const rows = item.milestones.map(m => `<li><strong>${m.t}</strong> — ${m.e}</li>`).join('');
+      result.innerHTML = `
+        <div style="display:grid;gap:.5rem">
+          <div><span class="chip">${item.mode}</span></div>
+          <div class="note">From <strong>${item.origin}</strong> → To <strong>${item.destination}</strong> • ETA <strong>${item.eta}</strong></div>
+          <div><strong>Status:</strong> ${item.status}</div>
+          <div><strong>Details:</strong>
+            <ul class="note">${rows}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    $('#trackBtn').addEventListener('click', () => {
+      const id = $('#trackId').value.trim().toUpperCase();
+      renderTracking(trackingData[id]);
+    });
+    $('#trackId').addEventListener('keydown', (e)=>{
+      if(e.key==='Enter'){ e.preventDefault(); $('#trackBtn').click(); }
+    });
+
+    // Quote form (front‑end only)
+    const form = document.getElementById('quoteForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      console.log('Form submission (demo):', data);
+      statusEl.innerHTML = '<span class="ok">Thanks! We\'ll contact you shortly.</span> (This is a demo — no email sent)';
+      form.reset();
+      setTimeout(()=> statusEl.textContent = '', 6000);
+    });
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
